@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Motion } from 'motion-v'
 import { computed, ref } from 'vue'
 import {
   QUICK_SORT_PSEUDOCODE,
@@ -19,10 +20,9 @@ const currentStep = ref(0)
 
 const steps = computed(() => generateQuickSortSteps(values.value))
 const step = computed(() => steps.value[currentStep.value] ?? steps.value[0])
-
 const maxVal = computed(() => Math.max(...values.value, 1))
 
-// 依穩定 id 排序渲染 DOM，搭配 index 對應 translateX，讓交換產生真實平滑位移
+// 依穩定 id 排序渲染 DOM，搭配 index 對應 translateX，讓交換產生平滑位移
 const stableItems = computed(() => {
   const indexById = new Map<string, number>()
   step.value.items.forEach((item, idx) => indexById.set(item.id, idx))
@@ -37,16 +37,6 @@ const stableItems = computed(() => {
 function selectPreset(key: string): void {
   activePreset.value = key
   values.value = [...PRESETS[key].values]
-  currentStep.value = 0
-}
-
-function randomize(): void {
-  activePreset.value = 'random'
-  const next: number[] = []
-  for (let k = 0; k < 8; k += 1) {
-    next.push(Math.floor(Math.random() * 48) + 8)
-  }
-  values.value = next
   currentStep.value = 0
 }
 
@@ -86,7 +76,14 @@ function pointerTags(slotIndex: number): string[] {
 </script>
 
 <template>
-  <section class="dsa-viz-card" aria-label="Quick Sort 互動動畫">
+  <Motion
+    as="section"
+    :initial="{ opacity: 0, y: 10 }"
+    :animate="{ opacity: 1, y: 0 }"
+    :transition="{ duration: 0.35 }"
+    class="dsa-viz-card"
+    aria-label="Quick Sort 互動動畫"
+  >
     <div class="dsa-viz-toolbar">
       <div class="dsa-preset-group">
         <button
@@ -99,14 +96,6 @@ function pointerTags(slotIndex: number): string[] {
         >
           {{ preset.label }}
         </button>
-        <button
-          type="button"
-          class="dsa-chip"
-          :class="{ active: activePreset === 'random' }"
-          @click="randomize"
-        >
-          🎲 隨機測資
-        </button>
       </div>
 
       <div class="dsa-legend">
@@ -117,37 +106,45 @@ function pointerTags(slotIndex: number): string[] {
       </div>
     </div>
 
-    <div class="dsa-array-stage">
-      <div class="dsa-bars-canvas" :style="{ '--count': values.length }">
-        <div
-          v-for="item in stableItems"
-          :key="item.id"
-          class="dsa-bar-slot"
-          :style="{
-            width: `${100 / values.length}%`,
-            transform: `translateX(${item.slotIndex * 100}%)`
-          }"
-        >
-          <div class="dsa-bar-wrapper">
-            <span class="dsa-bar-val">{{ item.value }}</span>
-            <div
-              class="dsa-bar"
-              :class="barState(item.slotIndex, item.id)"
-              :style="{ height: `${Math.max((item.value / maxVal) * 150, 22)}px` }"
-            />
-            <span class="dsa-bar-idx">{{ item.slotIndex }}</span>
-            <div class="dsa-pointer-row">
-              <span
-                v-for="tag in pointerTags(item.slotIndex)"
-                :key="tag"
-                class="dsa-pointer-pill"
-              >
-                {{ tag }}
-              </span>
+    <div class="dsa-workbench-grid">
+      <div class="dsa-array-stage">
+        <div class="dsa-bars-canvas" :style="{ '--count': values.length }">
+          <div
+            v-for="item in stableItems"
+            :key="item.id"
+            class="dsa-bar-slot"
+            :style="{
+              width: `${100 / values.length}%`,
+              transform: `translateX(${item.slotIndex * 100}%)`
+            }"
+          >
+            <div class="dsa-bar-wrapper">
+              <span class="dsa-bar-val">{{ item.value }}</span>
+              <div
+                class="dsa-bar"
+                :class="barState(item.slotIndex, item.id)"
+                :style="{ height: `${Math.max((item.value / maxVal) * 145, 22)}px` }"
+              />
+              <span class="dsa-bar-idx">{{ item.slotIndex }}</span>
+              <div class="dsa-pointer-row">
+                <span
+                  v-for="tag in pointerTags(item.slotIndex)"
+                  :key="tag"
+                  class="dsa-pointer-pill"
+                >
+                  {{ tag }}
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
+
+      <CodeTrace
+        title="Lomuto Partition 程式碼同步追蹤"
+        :lines="QUICK_SORT_PSEUDOCODE"
+        :active-line="step.codeLine"
+      />
     </div>
 
     <StepPlayer
@@ -155,11 +152,5 @@ function pointerTags(slotIndex: number): string[] {
       :total-steps="steps.length"
       :description="step.description"
     />
-
-    <CodeTrace
-      title="Lomuto Partition 執行追蹤"
-      :lines="QUICK_SORT_PSEUDOCODE"
-      :active-line="step.codeLine"
-    />
-  </section>
+  </Motion>
 </template>

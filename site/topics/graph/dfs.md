@@ -118,13 +118,17 @@ std::vector<int> dfs_traversal(
 
 :::
 
-## 手寫練習
+## Optional 手寫練習
+
+你可以直接展開下方的網頁練習室（內建 VS Code 風格編輯器、Sample IO 與隱藏測資），或在自己本機的 IDE 練習：
+
+<CodePracticePlayground problem-id="graph-dfs" />
 
 ```bash
-# 重置成空白骨架（重刷時使用）
+# 本機重置成空白骨架（重刷時使用）
 npm run practice:reset -- graph/dfs
 
-# 驗證你的手寫實作（含建圖與 DFS）
+# 本機驗證 Python / C++20 實作（含建圖與 DFS）
 npm run test:py:practice -- graph/dfs
 npm run test:cpp:practice -- graph/dfs
 ```
