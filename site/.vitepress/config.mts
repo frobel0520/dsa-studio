@@ -28,19 +28,38 @@ export default defineConfig({
       {
         text: '導覽與進度',
         items: [
-          { text: '學習路線圖', link: '/roadmap' },
+          { text: 'Phase 1 學習路線圖', link: '/roadmap' },
           { text: '經典題型複習表', link: '/tracker' }
         ]
       },
       {
-        text: '排序（Sorting）',
-        items: [{ text: 'Quick Sort 快速排序', link: '/topics/sorting/quick-sort' }]
+        text: '陣列、指標與堆疊',
+        items: [
+          { text: 'Quick Sort 快速排序', link: '/topics/sorting/quick-sort' },
+          { text: 'Two Pointers 相向雙指標', link: '/topics/arrays/two-pointers' },
+          { text: 'Sliding Window 滑動視窗', link: '/topics/arrays/sliding-window' },
+          { text: 'Binary Search 二分搜尋', link: '/topics/arrays/binary-search' },
+          { text: 'Monotonic Stack 單調堆疊', link: '/topics/arrays/monotonic-stack' }
+        ]
+      },
+      {
+        text: '鏈結串列（Linked List）',
+        items: [
+          { text: 'Reverse Linked List 原地反轉', link: '/topics/linked-list/reverse' }
+        ]
       },
       {
         text: '圖論（Graph）',
         items: [
           { text: 'Graph 建圖與資料結構', link: '/topics/graph/graph-representation' },
-          { text: 'DFS 深度優先搜尋', link: '/topics/graph/dfs' }
+          { text: 'DFS 深度優先搜尋', link: '/topics/graph/dfs' },
+          { text: 'BFS 廣度優先搜尋', link: '/topics/graph/bfs' }
+        ]
+      },
+      {
+        text: '動態規劃（DP）',
+        items: [
+          { text: '2D DP — LCS 最長共同子序列', link: '/topics/dp/lcs' }
         ]
       }
     ],

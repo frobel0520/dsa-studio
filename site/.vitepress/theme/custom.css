@@ -866,3 +866,112 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* ==========================================================================
+   Shared Water-Container & Array Cell Stage Styles
+   ========================================================================== */
+.dsa-water-canvas {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  height: 215px;
+  padding-top: 24px;
+}
+
+.dsa-water-fill {
+  position: absolute;
+  bottom: 44px;
+  background: rgba(15, 118, 110, 0.22);
+  border-top: 2px dashed var(--dsa-compare);
+  border-radius: 4px 4px 0 0;
+  pointer-events: none;
+  transition: left 0.35s ease, width 0.35s ease, height 0.35s ease, opacity 0.25s ease;
+}
+
+.dsa-water-col {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dsa-cell-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dsa-cell-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dsa-cell-box {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 2px solid var(--dsa-border);
+  background: var(--dsa-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vp-font-family-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.dsa-cell-box.in-window {
+  border-color: var(--dsa-compare);
+  background: rgba(15, 118, 110, 0.14);
+}
+
+.dsa-cell-box.is-mid {
+  border-color: var(--dsa-pivot);
+  background: var(--dsa-code-active);
+  transform: translateY(-4px);
+}
+
+.dsa-cell-box.is-found {
+  border-color: var(--dsa-sorted);
+  background: var(--dsa-sorted);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.dsa-cell-box.is-dup {
+  border-color: var(--dsa-swap);
+  background: rgba(194, 65, 12, 0.18);
+  transform: translateY(-4px);
+}
+
+.dsa-cell-box.is-eliminated {
+  opacity: 0.3;
+  transform: scale(0.94);
+}
+
+.dsa-ans-pill {
+  font-size: 0.7rem;
+  font-family: var(--vp-font-family-mono);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dsa-surface);
+  border: 1px solid var(--dsa-border);
+  color: var(--vp-c-text-3);
+}
+
+.dsa-ans-pill.filled {
+  background: var(--dsa-sorted);
+  border-color: var(--dsa-sorted);
+  color: #ffffff;
+  font-weight: 700;
+}

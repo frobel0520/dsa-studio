@@ -10,14 +10,14 @@ Phase 1 以 **NeetCode 150 的 18 大分類** 為藍圖，拆解成核心演算�
 | 1. Arrays & Hashing | 1 | Hash Map 與頻率計數 | Two Sum、Group Anagrams | 陣列／指標 | ⏳ 待開發 |
 | 1. Arrays & Hashing | 2 | Prefix Sum & Product | Product of Array Except Self | 陣列／指標 | ⏳ 待開發 |
 | 1. Arrays & Hashing | 3 | Bucket Sort / Quickselect | Top K Frequent Elements | 陣列／指標 | ⏳ 待開發 |
-| 2. Two Pointers | 4 | 相向雙指標 | 3Sum、Container With Most Water、Trapping Rain Water | 陣列／指標 | ⏳ 待開發 |
-| 3. Sliding Window | 5 | 可變長滑動視窗 | Longest Substring Without Repeating、Min Window Substring | 陣列／指標 | ⏳ 待開發 |
+| 2. Two Pointers | 4 | [相向雙指標](/topics/arrays/two-pointers) | 3Sum、Container With Most Water、Trapping Rain Water | 陣列／指標 | ✅ 已完成 |
+| 3. Sliding Window | 5 | [可變長滑動視窗](/topics/arrays/sliding-window) | Longest Substring Without Repeating、Min Window Substring | 陣列／指標 | ✅ 已完成 |
 | 3. Sliding Window | 6 | Monotonic Deque 滑動最大值 | Sliding Window Maximum | 陣列／指標 | ⏳ 待開發 |
 | 4. Stack | 7 | Stack 括號與表達式求值 | Valid Parentheses、Min Stack、RPN | 陣列／指標 | ⏳ 待開發 |
-| 4. Stack | 8 | Monotonic Stack 單調堆疊 | Daily Temperatures、Largest Rectangle in Histogram | 陣列／指標 | ⏳ 待開發 |
-| 5. Binary Search | 9 | 標準與左右邊界二分 | Binary Search、Search a 2D Matrix | 陣列／指標 | ⏳ 待開發 |
+| 4. Stack | 8 | [Monotonic Stack 單調堆疊](/topics/arrays/monotonic-stack) | Daily Temperatures、Largest Rectangle in Histogram | 陣列／指標 | ✅ 已完成 |
+| 5. Binary Search | 9 | [標準與左右邊界二分](/topics/arrays/binary-search) | Binary Search、Search a 2D Matrix | 陣列／指標 | ✅ 已完成 |
 | 5. Binary Search | 10 | 旋轉陣列與答案空間二分 | Search in Rotated Sorted Array、Koko Eating Bananas | 陣列／指標 | ⏳ 待開發 |
-| 6. Linked List | 11 | 原地反轉與 Dummy Head 合併 | Reverse Linked List、Merge Two Sorted Lists | 鏈結串列 | ⏳ 待開發 |
+| 6. Linked List | 11 | [原地反轉與 Dummy Head 合併](/topics/linked-list/reverse) | Reverse Linked List、Merge Two Sorted Lists | 鏈結串列 | ✅ 已完成 |
 | 6. Linked List | 12 | 快慢指標（Floyd 判環） | Linked List Cycle、Reorder List | 鏈結串列 | ⏳ 待開發 |
 | 6. Linked List | 13 | Doubly Linked List + HashMap | LRU Cache | 鏈結串列 | ⏳ 待開發 |
 | 7. Trees | 14 | Binary Tree DFS（前／中／後序） | Invert Tree、Max Depth、Diameter、LCA | 圖論／樹 | ⏳ 待開發 |
@@ -29,14 +29,14 @@ Phase 1 以 **NeetCode 150 的 18 大分類** 為藍圖，拆解成核心演算�
 | 10. Backtracking | 20 | 決策樹展開與剪枝 | Subsets、Permutations、Combination Sum、N-Queens | 決策樹 | ⏳ 待開發 |
 | 11. Graphs | 21 | [Graph 建圖與資料結構](/topics/graph/graph-representation) | 鄰接表與鄰接矩陣建構 | 圖論／樹 | ✅ 已完成 |
 | 11. Graphs | 22 | [DFS 深度優先搜尋](/topics/graph/dfs) | Number of Islands、Clone Graph | 圖論／樹 | ✅ 已完成 |
-| 11. Graphs | 23 | BFS 廣度優先搜尋與多源 BFS | Rotting Oranges、Word Ladder | 圖論／樹 | ⏳ 待開發 |
+| 11. Graphs | 23 | [BFS 廣度優先搜尋與多源 BFS](/topics/graph/bfs) | Rotting Oranges、Word Ladder | 圖論／樹 | ✅ 已完成 |
 | 11. Graphs | 24 | Topological Sort 拓撲排序 | Course Schedule I & II | 圖論／樹 | ⏳ 待開發 |
 | 11. Graphs | 25 | Union-Find 並查集 | Redundant Connection、Connected Components | 圖論／樹 | ⏳ 待開發 |
 | 12. Advanced Graphs | 26 | Dijkstra 最短路徑 | Network Delay Time、Swim in Rising Water | 圖論／樹 | ⏳ 待開發 |
 | 12. Advanced Graphs | 27 | MST 最小生成樹（Prim / Kruskal） | Min Cost to Connect All Points | 圖論／樹 | ⏳ 待開發 |
 | 12. Advanced Graphs | 28 | Bellman-Ford 最短路徑 | Cheapest Flights Within K Stops | 圖論／樹 | ⏳ 待開發 |
 | 13. 1-D DP | 29 | 線性狀態轉移 | House Robber、Coin Change、LIS | DP 表格 | ⏳ 待開發 |
-| 14. 2-D DP | 30 | 網格與雙字串 DP 表格 | Unique Paths、LCS、Edit Distance、Target Sum | DP 表格 | ⏳ 待開發 |
+| 14. 2-D DP | 30 | [網格與雙字串 DP 表格](/topics/dp/lcs) | Unique Paths、LCS、Edit Distance、Target Sum | DP 表格 | ✅ 已完成 |
 | 15. Greedy & Intervals | 31 | 區間排序、合併與重疊掃描 | Merge Intervals、Non-overlapping Intervals | 陣列／指標 | ⏳ 待開發 |
 | 15. Greedy & Intervals | 32 | Greedy 局部最優與 Kadane | Maximum Subarray、Jump Game I & II | 陣列／指標 | ⏳ 待開發 |
 | 16. Math / Bit | 33 | 矩陣旋轉／螺旋與位元運算 | Rotate Image、Spiral Matrix、Single Number、Counting Bits | DP 表格與位元 | ⏳ 待開發 |
