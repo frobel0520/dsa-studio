@@ -1,0 +1,13 @@
+node_modules/
+site/.vitepress/dist/
+site/.vitepress/cache/
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+practice/.build/
+artifacts/
+*.local
+.env
+.env.*
+!.env.example

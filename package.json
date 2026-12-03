@@ -1,0 +1,27 @@
+{
+  "name": "dsa-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Data Structures & Algorithms notes, step-by-step animations, and Python/C++ practice studio.",
+  "scripts": {
+    "dev": "vitepress dev site",
+    "build": "vitepress build site",
+    "preview": "vitepress preview site",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:py": "node practice/scripts/run-py.mjs --mode=reference",
+    "test:py:practice": "node practice/scripts/run-py.mjs --mode=solution",
+    "test:cpp": "node practice/scripts/run-cpp.mjs --mode=reference",
+    "test:cpp:practice": "node practice/scripts/run-cpp.mjs --mode=solution",
+    "practice:reset": "node practice/scripts/reset-solution.mjs",
+    "check": "npm run typecheck && npm test && npm run test:py && npm run test:cpp && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitepress": "^2.0.0-alpha.21",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  }
+}
