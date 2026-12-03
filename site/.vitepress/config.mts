@@ -4,19 +4,9 @@ export default defineConfig({
   title: 'DSA Studio',
   description: '演算法互動動畫、觀念筆記與 Optional 網頁練習室',
   lang: 'zh-Hant',
-  base: '/dsa-studio/',
+  base: '/',
   cleanUrls: true,
   appearance: true,
-  head: [
-    [
-      'meta',
-      {
-        'http-equiv': 'Content-Security-Policy',
-        content:
-          "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
-      }
-    ]
-  ],
   themeConfig: {
     nav: [
       { text: '首頁', link: '/' },

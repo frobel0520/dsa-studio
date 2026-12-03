@@ -1,0 +1,12 @@
+# Cloudflare Workers (Static Assets) 部署設定
+# 對應 Harbor DeploymentHandbook.md 第 1～3 章（零月費、獨立 origin）
+name = "dsa-studio"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site/.vitepress/dist"
+not_found_handling = "404-page"
+
+# 守住零月費原則：Workers Observability 預設關閉，除錯改用 wrangler tail
+[observability]
+enabled = false

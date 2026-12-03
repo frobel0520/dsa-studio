@@ -51,23 +51,24 @@ MVP 目標涵蓋 **4 大共用動畫舞台** 與 **9～10 個高頻核心主題*
 | 服務項目 | 方案與免費限制 | 預估用量 | 超額處理 |
 |---|---|---|---|
 | GitHub Repository (Public) | 免費無限公開 repo | 1 個小型靜態專案（< 10 MB） | 不會自動收費 |
-| GitHub Pages | 公開 repo 免費（站點 < 1 GB、月流量 100 GB 軟上限） | 純文字 + 輕量 JS/SVG（< 5 MB） | 不會自動收費 |
+| Cloudflare Workers (Static Assets) | 免費方案每版最多 20,000 檔、單檔 25 MiB；靜態檔請求不計入 Worker 請求數 | 純靜態站（< 100 檔、< 5 MB） | 超過上限會拒絕請求，不會自動收費 |
+| Workers Observability | `wrangler.toml` 明確設定 `observability.enabled = false`（除錯改用 `wrangler tail`） | 0 付費事件 | 已關閉，零持續費用 |
 | GitHub Actions | 公開 repo 標準 runner 免費 | 每次 PR / push 約 1～2 分鐘 | 不會自動收費 |
 | Pyodide CDN（jsDelivr） | 公開開源免費 CDN，僅在使用者展開練習並執行 Python 時由瀏覽器端載入 | 純客戶端執行，零伺服器成本 | 不會自動收費 |
 
-## 4. 安全與部署策略（對應 Harbor DeploymentHandbook）
+## 4. 安全、部署與 Rollback（對應 Harbor DeploymentHandbook）
 
-- **部署來源**：僅由 `main` push 或擁有者手動 `workflow_dispatch` 觸發；deploy job 檢查 `GITHUB_REF == refs/heads/main` 與 `GITHUB_ACTOR == GITHUB_REPOSITORY_OWNER`。
+- **部署目標**：Cloudflare Workers Static Assets（獨立 origin：`https://dsa-studio.curio-lab.workers.dev/`）。
+- **部署來源**：由 `.github/workflows/deploy-worker.yml` 於 `main` push 或擁有者手動 `workflow_dispatch` 觸發；deploy job 使用 `environment: production`，並強制檢查 `GITHUB_REF == refs/heads/main`、`GITHUB_ACTOR == GITHUB_REPOSITORY_OWNER` 與必要 Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）。
 - **相依套件稽核**：CI 與部署流程皆執行 `npm audit --audit-level=high`。
-- **GitHub Pages CSP**：
-  - 於 `<head>` 注入 `<meta http-equiv="Content-Security-Policy">`。
-  - 因 Optional 練習室須從 jsDelivr lazy-load Pyodide（WASM Python），僅針對 `https://cdn.jsdelivr.net` 開放 `script-src` 與 `connect-src` 並允許 `'wasm-unsafe-eval'`；維持 `object-src 'none'`、`base-uri 'self'`、`form-action 'self'`。
+- **HTTP 安全標頭**：透過 `site/public/_headers`（建置後輸出至 `site/.vitepress/dist/_headers`）提供完整 `Content-Security-Policy`（含 `frame-ancestors 'none'`，僅對 `https://cdn.jsdelivr.net` 開放 Pyodide 來源與 `'wasm-unsafe-eval'`）、`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy`、`Permissions-Policy`，並對 HTML 路徑設定 `Cache-Control: no-cache`。
+- **Rollback 方式**：於本機執行 `npx wrangler rollback` 回退上一版 Worker，或在 GitHub revert 該 PR 讓 CI 重新發布。
 
 ## 5. 效能驗收指標與門檻（Harbor 硬性規則）
 
 | 指標 | 驗收門檻 | 量測方式 | 目前狀態 |
 |---|---|---|---|
-| 靜態建置產物大小 | 一般筆記頁不預載 Pyodide；全站 `dist/` 維持輕量 | `npm run build` 產物檢查 | 本機已量測（首版 1.7 MB），升級後重測 |
-| 動畫步驟產生耗時 | 預設測資產生完整 `Step[]` < 10 ms | Vitest 本機量測 | 本機通過（7～10 ms/檔） |
-| 正式站頁面載入 | GitHub Pages 正式站首次內容繪製（FCP）< 1.5 s | 部署後以瀏覽器 DevTools 實測 | 待正式部署驗收 |
-| 行動裝置與 CSP 實測 | 375px 無水平溢出、console 無 CSP 違規、Pyodide 正常判題 | 瀏覽器實機實測 | 待正式部署驗收 |
+| 靜態建置產物大小 | 一般筆記頁不預載 Pyodide；全站 `dist/` 維持輕量 | `npm run build` 產物檢查 | 本機已量測，通過 |
+| 動畫步驟產生耗時 | 預設測資產生完整 `Step[]` < 10 ms | Vitest 本機量測 | 本機通過（8～12 ms/檔） |
+| 正式站頁面載入 | Cloudflare 正式站首次內容繪製（FCP）< 1.5 s | 部署後以瀏覽器 DevTools 實測 | 待正式部署驗收 |
+| 安全標頭與 CSP 實測 | 回應含完整 `_headers`、375px 無水平溢出、console 無 CSP 違規、Pyodide 正常判題 | 部署後實機實測 | 待正式部署驗收 |

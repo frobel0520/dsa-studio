@@ -1,0 +1,18 @@
+# Cloudflare Workers Static Assets 回應標頭（對應 Harbor DeploymentHandbook.md 2.2）
+# Pyodide（Optional 網頁 Python 練習室）採 lazy-load，僅對 jsDelivr 開放必要來源。
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# HTML 不可長期快取，避免新版本上線後卡在舊版
+/
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/topics/*
+  Cache-Control: no-cache
