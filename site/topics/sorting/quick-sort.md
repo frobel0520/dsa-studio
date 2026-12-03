@@ -103,13 +103,17 @@ std::vector<int> quick_sort(std::vector<int> nums) {
 
 :::
 
-## 手寫練習
+## Optional 手寫練習
+
+你可以直接展開下方的網頁練習室（內建 VS Code 風格編輯器、Sample IO 與隱藏測資），或在自己本機的 IDE 練習：
+
+<CodePracticePlayground problem-id="quick-sort" />
 
 ```bash
-# 重置成空白骨架（重刷時使用）
+# 本機重置成空白骨架（重刷時使用）
 npm run practice:reset -- sorting/quick-sort
 
-# 驗證你的手寫實作
+# 本機驗證 Python / C++20 實作
 npm run test:py:practice -- sorting/quick-sort
 npm run test:cpp:practice -- sorting/quick-sort
 ```

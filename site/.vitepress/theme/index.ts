@@ -1,15 +1,31 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
+import BinarySearchVisualizer from '../../visualizers/components/BinarySearchVisualizer.vue'
+import CodePracticePlayground from '../../visualizers/components/CodePracticePlayground.vue'
+import DpLcsVisualizer from '../../visualizers/components/DpLcsVisualizer.vue'
+import GraphBfsVisualizer from '../../visualizers/components/GraphBfsVisualizer.vue'
 import GraphBuilderVisualizer from '../../visualizers/components/GraphBuilderVisualizer.vue'
 import GraphDfsVisualizer from '../../visualizers/components/GraphDfsVisualizer.vue'
+import LinkedListVisualizer from '../../visualizers/components/LinkedListVisualizer.vue'
+import MonotonicStackVisualizer from '../../visualizers/components/MonotonicStackVisualizer.vue'
 import QuickSortVisualizer from '../../visualizers/components/QuickSortVisualizer.vue'
+import SlidingWindowVisualizer from '../../visualizers/components/SlidingWindowVisualizer.vue'
+import TwoPointersVisualizer from '../../visualizers/components/TwoPointersVisualizer.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('QuickSortVisualizer', QuickSortVisualizer)
+    app.component('TwoPointersVisualizer', TwoPointersVisualizer)
+    app.component('SlidingWindowVisualizer', SlidingWindowVisualizer)
+    app.component('BinarySearchVisualizer', BinarySearchVisualizer)
+    app.component('MonotonicStackVisualizer', MonotonicStackVisualizer)
+    app.component('LinkedListVisualizer', LinkedListVisualizer)
     app.component('GraphBuilderVisualizer', GraphBuilderVisualizer)
     app.component('GraphDfsVisualizer', GraphDfsVisualizer)
+    app.component('GraphBfsVisualizer', GraphBfsVisualizer)
+    app.component('DpLcsVisualizer', DpLcsVisualizer)
+    app.component('CodePracticePlayground', CodePracticePlayground)
   }
 } satisfies Theme

@@ -1,6 +1,6 @@
 # DSA Studio
 
-結合**互動動畫視覺化**、**結構化演算法筆記**與 **Python / C++ 雙語手寫練習**的資料結構與演算法知識庫（Harbor 專案級別：公開級，部署於 GitHub Pages）。
+結合**互動動畫視覺化**、**結構化演算法筆記**與 **Python / C++ 雙語手寫練習**的資料結構與演算法知識庫（Harbor 專案級別：公開級，部署於 Cloudflare Workers Static Assets）。
 
 ## 特色
 
