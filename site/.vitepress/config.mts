@@ -7,7 +7,19 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
   appearance: true,
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icons/favicon-32x32.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' }],
+    ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
+    ['meta', { name: 'theme-color', content: '#faf7f2', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#1c1917', media: '(prefers-color-scheme: dark)' }],
+    ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'default' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'DSA Studio' }]
+  ],
   themeConfig: {
+    logo: '/favicon.svg',
     nav: [
       { text: '首頁', link: '/' },
       { text: '學習路線', link: '/roadmap' },
