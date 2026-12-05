@@ -27,5 +27,13 @@ export default {
     app.component('GraphBfsVisualizer', GraphBfsVisualizer)
     app.component('DpLcsVisualizer', DpLcsVisualizer)
     app.component('CodePracticePlayground', CodePracticePlayground)
+
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+          // Ignore registration errors in restricted browser contexts
+        })
+      })
+    }
   }
 } satisfies Theme
