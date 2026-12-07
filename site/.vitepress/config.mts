@@ -51,11 +51,26 @@ export default defineConfig({
         ]
       },
       {
+        text: '樹與堆積（Trees & Heap）',
+        items: [
+          { text: 'Binary Tree DFS 前中後序', link: '/topics/trees/binary-tree-dfs' },
+          { text: 'Binary Heap 堆積與 Top-K', link: '/topics/heap/binary-heap' }
+        ]
+      },
+      {
+        text: '回溯法（Backtracking）',
+        items: [
+          { text: 'Subsets 決策樹展開與回溯', link: '/topics/backtracking/subsets' }
+        ]
+      },
+      {
         text: '圖論（Graph）',
         items: [
           { text: 'Graph 建圖與資料結構', link: '/topics/graph/graph-representation' },
           { text: 'DFS 深度優先搜尋', link: '/topics/graph/dfs' },
-          { text: 'BFS 廣度優先搜尋', link: '/topics/graph/bfs' }
+          { text: 'BFS 廣度優先搜尋', link: '/topics/graph/bfs' },
+          { text: 'Union-Find 並查集', link: '/topics/graph/union-find' },
+          { text: 'Dijkstra 最短路徑', link: '/topics/graph/dijkstra' }
         ]
       },
       {
