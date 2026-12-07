@@ -47,13 +47,15 @@ export default defineConfig({
       {
         text: '鏈結串列（Linked List）',
         items: [
-          { text: 'Reverse Linked List 原地反轉', link: '/topics/linked-list/reverse' }
+          { text: 'Reverse Linked List 原地反轉', link: '/topics/linked-list/reverse' },
+          { text: 'Floyd 快慢指標判環', link: '/topics/linked-list/cycle' }
         ]
       },
       {
-        text: '樹與堆積（Trees & Heap）',
+        text: '樹、前綴樹與堆積',
         items: [
           { text: 'Binary Tree DFS 前中後序', link: '/topics/trees/binary-tree-dfs' },
+          { text: 'Trie 前綴樹建樹與查詢', link: '/topics/tries/trie' },
           { text: 'Binary Heap 堆積與 Top-K', link: '/topics/heap/binary-heap' }
         ]
       },
@@ -69,14 +71,17 @@ export default defineConfig({
           { text: 'Graph 建圖與資料結構', link: '/topics/graph/graph-representation' },
           { text: 'DFS 深度優先搜尋', link: '/topics/graph/dfs' },
           { text: 'BFS 廣度優先搜尋', link: '/topics/graph/bfs' },
+          { text: 'Topological Sort 拓撲排序', link: '/topics/graph/topological-sort' },
           { text: 'Union-Find 並查集', link: '/topics/graph/union-find' },
           { text: 'Dijkstra 最短路徑', link: '/topics/graph/dijkstra' }
         ]
       },
       {
-        text: '動態規劃（DP）',
+        text: '動態規劃與區間',
         items: [
-          { text: '2D DP — LCS 最長共同子序列', link: '/topics/dp/lcs' }
+          { text: '1-D DP — Coin Change', link: '/topics/dp/coin-change' },
+          { text: '2-D DP — LCS 最長共同子序列', link: '/topics/dp/lcs' },
+          { text: 'Merge Intervals 區間合併', link: '/topics/intervals/merge-intervals' }
         ]
       }
     ],
