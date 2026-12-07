@@ -4,6 +4,7 @@ import BacktrackingVisualizer from '../../visualizers/components/BacktrackingVis
 import BinaryHeapVisualizer from '../../visualizers/components/BinaryHeapVisualizer.vue'
 import BinarySearchVisualizer from '../../visualizers/components/BinarySearchVisualizer.vue'
 import BinaryTreeVisualizer from '../../visualizers/components/BinaryTreeVisualizer.vue'
+import BitXorVisualizer from '../../visualizers/components/BitXorVisualizer.vue'
 import CodePracticePlayground from '../../visualizers/components/CodePracticePlayground.vue'
 import CoinChangeVisualizer from '../../visualizers/components/CoinChangeVisualizer.vue'
 import DijkstraVisualizer from '../../visualizers/components/DijkstraVisualizer.vue'
@@ -12,9 +13,13 @@ import FloydCycleVisualizer from '../../visualizers/components/FloydCycleVisuali
 import GraphBfsVisualizer from '../../visualizers/components/GraphBfsVisualizer.vue'
 import GraphBuilderVisualizer from '../../visualizers/components/GraphBuilderVisualizer.vue'
 import GraphDfsVisualizer from '../../visualizers/components/GraphDfsVisualizer.vue'
+import HashMapVisualizer from '../../visualizers/components/HashMapVisualizer.vue'
+import KadaneVisualizer from '../../visualizers/components/KadaneVisualizer.vue'
 import LinkedListVisualizer from '../../visualizers/components/LinkedListVisualizer.vue'
+import LruCacheVisualizer from '../../visualizers/components/LruCacheVisualizer.vue'
 import MergeIntervalsVisualizer from '../../visualizers/components/MergeIntervalsVisualizer.vue'
 import MonotonicStackVisualizer from '../../visualizers/components/MonotonicStackVisualizer.vue'
+import PrefixProductVisualizer from '../../visualizers/components/PrefixProductVisualizer.vue'
 import QuickSortVisualizer from '../../visualizers/components/QuickSortVisualizer.vue'
 import SlidingWindowVisualizer from '../../visualizers/components/SlidingWindowVisualizer.vue'
 import TopoSortVisualizer from '../../visualizers/components/TopoSortVisualizer.vue'
@@ -27,12 +32,15 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('QuickSortVisualizer', QuickSortVisualizer)
+    app.component('HashMapVisualizer', HashMapVisualizer)
+    app.component('PrefixProductVisualizer', PrefixProductVisualizer)
     app.component('TwoPointersVisualizer', TwoPointersVisualizer)
     app.component('SlidingWindowVisualizer', SlidingWindowVisualizer)
     app.component('BinarySearchVisualizer', BinarySearchVisualizer)
     app.component('MonotonicStackVisualizer', MonotonicStackVisualizer)
     app.component('LinkedListVisualizer', LinkedListVisualizer)
     app.component('FloydCycleVisualizer', FloydCycleVisualizer)
+    app.component('LruCacheVisualizer', LruCacheVisualizer)
     app.component('BinaryTreeVisualizer', BinaryTreeVisualizer)
     app.component('TrieVisualizer', TrieVisualizer)
     app.component('BinaryHeapVisualizer', BinaryHeapVisualizer)
@@ -46,6 +54,8 @@ export default {
     app.component('CoinChangeVisualizer', CoinChangeVisualizer)
     app.component('DpLcsVisualizer', DpLcsVisualizer)
     app.component('MergeIntervalsVisualizer', MergeIntervalsVisualizer)
+    app.component('KadaneVisualizer', KadaneVisualizer)
+    app.component('BitXorVisualizer', BitXorVisualizer)
     app.component('CodePracticePlayground', CodePracticePlayground)
 
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {

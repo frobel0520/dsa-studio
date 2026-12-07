@@ -853,5 +853,192 @@ bool has_cycle(ListNode* head) {
         hidden: true
       }
     ]
+  },
+
+  'two-sum': {
+    id: 'two-sum',
+    title: '手寫 Hash Map — Two Sum',
+    summary: '實作 two_sum(nums, target)，回傳總和等於 target 的兩個索引 [i, j]。',
+    topicPath: 'arrays/hash-map',
+    pythonSkeleton: `def two_sum(nums: list[int], target: int) -> list[int]:
+    """使用雜湊表一次遍歷找到兩數索引。"""
+    # TODO: 維護 seen = {}，每次查找 target - num
+    return []
+`,
+    cppSkeleton: `#include <unordered_map>
+#include <vector>
+
+std::vector<int> two_sum(const std::vector<int>& nums, int target) {
+    // TODO: unordered_map 查找補數
+    return {};
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'two_sum([2, 7, 11, 15], 9)',
+        expectedJson: '[0, 1]',
+        displayInput: 'nums=[2, 7, 11, 15], target=9',
+        displayExpected: '[0, 1]'
+      },
+      {
+        name: 'Hidden #1（相同數值與負數）',
+        callExpr: '[two_sum([3, 3], 6), two_sum([-3, 4, 3, 90], 0)]',
+        expectedJson: '[[0, 1], [0, 2]]',
+        hidden: true
+      }
+    ]
+  },
+
+  'product-except-self': {
+    id: 'product-except-self',
+    title: '手寫 Product of Array Except Self',
+    summary: '不使用除法，實作 product_except_self(nums) 回傳除了自己以外的其餘元素乘積。',
+    topicPath: 'arrays/prefix-product',
+    pythonSkeleton: `def product_except_self(nums: list[int]) -> list[int]:
+    """兩趟掃描（前綴積 + 後綴積），不使用除法。"""
+    # TODO: 左到右填前綴，右到左乘後綴
+    return [1] * len(nums)
+`,
+    cppSkeleton: `#include <vector>
+
+std::vector<int> product_except_self(const std::vector<int>& nums) {
+    // TODO: 前綴積 × 後綴積
+    return std::vector<int>(nums.size(), 1);
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'product_except_self([1, 2, 3, 4])',
+        expectedJson: '[24, 12, 8, 6]',
+        displayInput: '[1, 2, 3, 4]',
+        displayExpected: '[24, 12, 8, 6]'
+      },
+      {
+        name: 'Hidden #1（含單個 0 與兩個 0）',
+        callExpr: '[product_except_self([-1, 1, 0, -3, 3]), product_except_self([0, 0, 2])]',
+        expectedJson: '[[0, 0, 9, 0, 0], [0, 0, 0]]',
+        hidden: true
+      }
+    ]
+  },
+
+  'lru-cache': {
+    id: 'lru-cache',
+    title: '手寫 LRU Cache',
+    summary: '實作 LRUCache(capacity) 的 get(key) 與 put(key, value)，兩者皆需 O(1)（Python 可用 OrderedDict 或自寫雙向鏈結串列）。',
+    topicPath: 'linked-list/lru-cache',
+    pythonSkeleton: `from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int) -> None:
+        self.cap = capacity
+        self.cache: OrderedDict[int, int] = OrderedDict()
+
+    def get(self, key: int) -> int:
+        # TODO: 若存在則 move_to_end 並回傳值，否則回傳 -1
+        return -1
+
+    def put(self, key: int, value: int) -> None:
+        # TODO: 更新並移至最新，超容時 popitem(last=False) 淘汰最舊
+        pass
+`,
+    cppSkeleton: `#include <list>
+#include <unordered_map>
+
+class LRUCache {
+public:
+    explicit LRUCache(int capacity) : cap_(capacity) {}
+    int get(int key) { (void)key; return -1; }
+    void put(int key, int value) { (void)key; (void)value; }
+private:
+    int cap_;
+};
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: '(lambda c: (c.put(1, 1), c.put(2, 2), r1 := c.get(1), c.put(3, 3), r2 := c.get(2), [r1, r2])[5])(LRUCache(2))',
+        expectedJson: '[1, -1]',
+        displayInput: 'cap=2: put(1,1), put(2,2), get(1), put(3,3), get(2)',
+        displayExpected: '[1, -1]'
+      },
+      {
+        name: 'Hidden #1（更新既有 key 不觸發淘汰）',
+        callExpr: '(lambda c: (c.put(1, 10), c.put(2, 20), c.put(1, 99), c.put(3, 30), [c.get(1), c.get(2), c.get(3)])[4])(LRUCache(2))',
+        expectedJson: '[99, -1, 30]',
+        hidden: true
+      }
+    ]
+  },
+
+  'max-subarray': {
+    id: 'max-subarray',
+    title: '手寫 Kadane — Maximum Subarray',
+    summary: '實作 max_subarray(nums)，回傳連續子陣列的最大總和。',
+    topicPath: 'greedy/kadane',
+    pythonSkeleton: `def max_subarray(nums: list[int]) -> int:
+    """使用 Kadane 演算法求最大連續子陣列總和。"""
+    # TODO: curr = max(num, curr + num)
+    return 0
+`,
+    cppSkeleton: `#include <algorithm>
+#include <vector>
+
+int max_subarray(const std::vector<int>& nums) {
+    // TODO: Kadane 演算法
+    return 0;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])',
+        expectedJson: '6',
+        displayInput: '[-2, 1, -3, 4, -1, 2, 1, -5, 4]',
+        displayExpected: '6'
+      },
+      {
+        name: 'Hidden #1（全負數與單元素）',
+        callExpr: '[max_subarray([-5, -2, -8, -1, -4]), max_subarray([-7])]',
+        expectedJson: '[-1, -7]',
+        hidden: true
+      }
+    ]
+  },
+
+  'single-number': {
+    id: 'single-number',
+    title: '手寫 Bit Manipulation — Single Number',
+    summary: '實作 single_number(nums)，陣列中除了一個數字只出現一次外，其餘皆出現兩次，請用 O(1) 空間找出落單的數字。',
+    topicPath: 'math-bit/bit-xor',
+    pythonSkeleton: `def single_number(nums: list[int]) -> int:
+    """使用 XOR 逐一抵銷成對數字。"""
+    # TODO: acc ^= num
+    return 0
+`,
+    cppSkeleton: `#include <vector>
+
+int single_number(const std::vector<int>& nums) {
+    // TODO: XOR 累積消去
+    return 0;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'single_number([4, 1, 2, 1, 2])',
+        expectedJson: '4',
+        displayInput: '[4, 1, 2, 1, 2]',
+        displayExpected: '4'
+      },
+      {
+        name: 'Hidden #1（含負數與單元素）',
+        callExpr: '[single_number([-1, 5, -1]), single_number([99])]',
+        expectedJson: '[5, 99]',
+        hidden: true
+      }
+    ]
   }
 }
