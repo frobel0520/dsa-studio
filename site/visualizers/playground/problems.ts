@@ -433,5 +433,206 @@ int longest_common_subsequence(const std::string& text1, const std::string& text
         hidden: true
       }
     ]
+  },
+
+  subsets: {
+    id: 'subsets',
+    title: '手寫 Backtracking — Subsets',
+    summary: '實作 subsets(nums)，回傳所有不重複子集（元素各自排序，結果依字典序排序以便比對）。',
+    topicPath: 'backtracking/subsets',
+    pythonSkeleton: `def subsets(nums: list[int]) -> list[list[int]]:
+    """使用回溯法回傳所有子集。"""
+    res: list[list[int]] = []
+    path: list[int] = []
+    # TODO: 選 / 不選兩條分支 + path.pop() 回溯
+    return sorted(res)
+`,
+    cppSkeleton: `#include <vector>
+
+std::vector<std::vector<int>> subsets(const std::vector<int>& nums) {
+    // TODO: 決策樹回溯收集所有子集
+    return {};
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'sorted(subsets([1, 2]))',
+        expectedJson: '[[], [1], [1, 2], [2]]',
+        displayInput: '[1, 2]',
+        displayExpected: '[[], [1], [1, 2], [2]]'
+      },
+      {
+        name: 'Hidden #1（3 元素與空陣列）',
+        callExpr: '[len(subsets([1, 2, 3])), subsets([])]',
+        expectedJson: '[8, [[]]]',
+        hidden: true
+      }
+    ]
+  },
+
+  'binary-tree-inorder': {
+    id: 'binary-tree-inorder',
+    title: '手寫 Binary Tree Inorder Traversal',
+    summary: '實作 inorder_traversal(root)，回傳二元樹的中序走訪（左 → 根 → 右）節點值陣列。',
+    topicPath: 'trees/binary-tree-dfs',
+    pythonSkeleton: `class TreeNode:
+    def __init__(self, val: int = 0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def inorder_traversal(root: TreeNode | None) -> list[int]:
+    """回傳中序走訪順序（左 → 根 → 右）。"""
+    # TODO: 遞迴或顯式堆疊走訪
+    return []
+`,
+    cppSkeleton: `#include <vector>
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+};
+
+std::vector<int> inorder_traversal(TreeNode* root) {
+    // TODO: 中序走訪
+    return {};
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'inorder_traversal(TreeNode(4, TreeNode(2, TreeNode(1), TreeNode(3)), TreeNode(6)))',
+        expectedJson: '[1, 2, 3, 4, 6]',
+        displayInput: 'BST [4, 2, 6, 1, 3]',
+        displayExpected: '[1, 2, 3, 4, 6]'
+      },
+      {
+        name: 'Hidden #1（空樹與單節點）',
+        callExpr: '[inorder_traversal(None), inorder_traversal(TreeNode(9))]',
+        expectedJson: '[[], [9]]',
+        hidden: true
+      }
+    ]
+  },
+
+  'kth-largest': {
+    id: 'kth-largest',
+    title: '手寫 Min-Heap — Kth Largest Element',
+    summary: '使用 heapq 維護大小為 k 的 Min-Heap，實作 find_kth_largest(nums, k) 回傳第 k 大元素。',
+    topicPath: 'heap/binary-heap',
+    pythonSkeleton: `import heapq
+
+def find_kth_largest(nums: list[int], k: int) -> int:
+    """使用大小為 k 的 Min-Heap 回傳陣列中第 k 大的元素。"""
+    # TODO: 維持 heap 長度不超過 k，最後回傳 heap[0]
+    return 0
+`,
+    cppSkeleton: `#include <queue>
+#include <vector>
+
+int find_kth_largest(const std::vector<int>& nums, int k) {
+    // TODO: std::priority_queue<int, std::vector<int>, std::greater<int>>
+    return 0;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'find_kth_largest([3, 2, 1, 5, 6, 4], 2)',
+        expectedJson: '5',
+        displayInput: 'nums=[3,2,1,5,6,4], k=2',
+        displayExpected: '5'
+      },
+      {
+        name: 'Hidden #1（含重複值與 k=1）',
+        callExpr: '[find_kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4), find_kth_largest([7], 1)]',
+        expectedJson: '[4, 7]',
+        hidden: true
+      }
+    ]
+  },
+
+  'union-find': {
+    id: 'union-find',
+    title: '手寫 Union-Find — 計算連通分量數',
+    summary: '實作 count_components(n, edges)，用並查集回傳無向圖的連通分量數量。',
+    topicPath: 'graph/union-find',
+    pythonSkeleton: `def count_components(n: int, edges: list[tuple[int, int]]) -> int:
+    """使用 Union-Find 回傳連通分量數量。"""
+    parent = list(range(n))
+    # TODO: 實作 find（路徑壓縮）與 union，合併成功時元件數減 1
+    return n
+`,
+    cppSkeleton: `#include <utility>
+#include <vector>
+
+int count_components(int n, const std::vector<std::pair<int, int>>& edges) {
+    // TODO: Union-Find 計算連通分量數
+    return n;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'count_components(5, [(0, 1), (1, 2), (3, 4)])',
+        expectedJson: '2',
+        displayInput: 'n=5, edges=[(0,1),(1,2),(3,4)]',
+        displayExpected: '2'
+      },
+      {
+        name: 'Hidden #1（含成環邊與全連通）',
+        callExpr: '[count_components(4, [(0,1),(1,2),(2,0)]), count_components(3, [(0,1),(1,2)])]',
+        expectedJson: '[2, 1]',
+        hidden: true
+      }
+    ]
+  },
+
+  dijkstra: {
+    id: 'dijkstra',
+    title: '手寫 Dijkstra 最短路徑',
+    summary: '實作 dijkstra(n, edges, start)，edges 為 (u, v, w) 非負權有向邊，回傳到各點最短距離（不可達回傳 -1）。',
+    topicPath: 'graph/dijkstra',
+    pythonSkeleton: `import heapq
+
+def dijkstra(
+    n: int,
+    edges: list[tuple[int, int, int]],
+    start: int,
+) -> list[int]:
+    """回傳 start 到 0..n-1 的最短距離，不可達填 -1。"""
+    # TODO: 建加權鄰接表 + heapq 鬆弛
+    return [-1] * n
+`,
+    cppSkeleton: `#include <queue>
+#include <tuple>
+#include <vector>
+
+std::vector<int> dijkstra(
+    int n,
+    const std::vector<std::tuple<int, int, int>>& edges,
+    int start
+) {
+    // TODO: 建加權鄰接表 + Min-Heap 鬆弛
+    return std::vector<int>(n, -1);
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'dijkstra(4, [(0,1,4),(0,2,1),(2,1,2),(1,3,1),(2,3,5)], 0)',
+        expectedJson: '[0, 3, 1, 4]',
+        displayInput: 'n=4, edges=[(0,1,4),(0,2,1),(2,1,2),(1,3,1),(2,3,5)], start=0',
+        displayExpected: '[0, 3, 1, 4]'
+      },
+      {
+        name: 'Hidden #1（不可達節點回傳 -1）',
+        callExpr: 'dijkstra(4, [(0,1,2),(1,2,3)], 0)',
+        expectedJson: '[0, 2, 5, -1]',
+        hidden: true
+      }
+    ]
   }
 }
