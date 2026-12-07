@@ -634,5 +634,224 @@ std::vector<int> dijkstra(
         hidden: true
       }
     ]
+  },
+
+  'topological-sort': {
+    id: 'topological-sort',
+    title: '手寫 Kahn\'s BFS — Course Schedule',
+    summary: '實作 can_finish(num_courses, prerequisites)，判斷是否能修完所有課程（有環回傳 False）。',
+    topicPath: 'graph/topological-sort',
+    pythonSkeleton: `from collections import deque
+
+def can_finish(num_courses: int, prerequisites: list[tuple[int, int]]) -> bool:
+    """prerequisites 中的 (a, b) 代表修 a 前必須先修 b。"""
+    # TODO: 計算 indegree + Kahn's BFS，最後判斷完成數 == num_courses
+    return False
+`,
+    cppSkeleton: `#include <queue>
+#include <utility>
+#include <vector>
+
+bool can_finish(int num_courses, const std::vector<std::pair<int, int>>& prerequisites) {
+    // TODO: Kahn's BFS 判環
+    return false;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1（可修完）',
+        callExpr: 'can_finish(4, [(1, 0), (2, 0), (3, 1), (3, 2)])',
+        expectedJson: 'true',
+        displayInput: 'n=4, prereqs=[(1,0),(2,0),(3,1),(3,2)]',
+        displayExpected: 'True'
+      },
+      {
+        name: 'Sample #2（有環）',
+        callExpr: 'can_finish(2, [(1, 0), (0, 1)])',
+        expectedJson: 'false',
+        displayInput: 'n=2, prereqs=[(1,0),(0,1)]',
+        displayExpected: 'False'
+      },
+      {
+        name: 'Hidden #1（無前置條件）',
+        callExpr: 'can_finish(3, [])',
+        expectedJson: 'true',
+        hidden: true
+      }
+    ]
+  },
+
+  trie: {
+    id: 'trie',
+    title: '手寫 Implement Trie',
+    summary: '完成 Trie 類別的 insert、search 與 starts_with 方法。',
+    topicPath: 'tries/trie',
+    pythonSkeleton: `class Trie:
+    def __init__(self) -> None:
+        self.root: dict = {}
+
+    def insert(self, word: str) -> None:
+        # TODO: 逐字元建立巢狀 dict 並標記結尾 '#'
+        pass
+
+    def search(self, word: str) -> bool:
+        # TODO: 檢查完整單字是否存在
+        return False
+
+    def starts_with(self, prefix: str) -> bool:
+        # TODO: 檢查前綴是否存在
+        return False
+`,
+    cppSkeleton: `#include <string>
+#include <unordered_map>
+
+class Trie {
+public:
+    void insert(const std::string& word) {}
+    bool search(const std::string& word) const { return false; }
+    bool starts_with(const std::string& prefix) const { return false; }
+};
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: '(lambda t: (t.insert("apple"), [t.search("apple"), t.search("app"), t.starts_with("app")])[1])(Trie())',
+        expectedJson: '[true, false, true]',
+        displayInput: 'insert("apple") → search("apple"), search("app"), starts_with("app")',
+        displayExpected: '[True, False, True]'
+      },
+      {
+        name: 'Hidden #1（再插入 "app" 後查詢）',
+        callExpr: '(lambda t: (t.insert("apple"), t.insert("app"), [t.search("app"), t.starts_with("ba")])[2])(Trie())',
+        expectedJson: '[true, false]',
+        hidden: true
+      }
+    ]
+  },
+
+  'coin-change': {
+    id: 'coin-change',
+    title: '手寫 1-D DP — Coin Change',
+    summary: '實作 coin_change(coins, amount)，回傳湊出 amount 的最少硬幣數，無解回傳 -1。',
+    topicPath: 'dp/coin-change',
+    pythonSkeleton: `def coin_change(coins: list[int], amount: int) -> int:
+    """使用 1-D DP 計算湊出 amount 的最少硬幣數。"""
+    # TODO: 初始化 dp[0] = 0，逐步推導 dp[1..amount]
+    return -1
+`,
+    cppSkeleton: `#include <algorithm>
+#include <vector>
+
+int coin_change(const std::vector<int>& coins, int amount) {
+    // TODO: 1-D DP
+    return -1;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1（破解貪心）',
+        callExpr: 'coin_change([1, 3, 4], 6)',
+        expectedJson: '2',
+        displayInput: 'coins=[1, 3, 4], amount=6',
+        displayExpected: '2'
+      },
+      {
+        name: 'Sample #2（無解）',
+        callExpr: 'coin_change([2], 3)',
+        expectedJson: '-1',
+        displayInput: 'coins=[2], amount=3',
+        displayExpected: '-1'
+      },
+      {
+        name: 'Hidden #1（amount=0 與經典 [1,2,5]）',
+        callExpr: '[coin_change([1, 2, 5], 0), coin_change([1, 2, 5], 11)]',
+        expectedJson: '[0, 3]',
+        hidden: true
+      }
+    ]
+  },
+
+  'merge-intervals': {
+    id: 'merge-intervals',
+    title: '手寫 Merge Intervals',
+    summary: '實作 merge_intervals(intervals)，將所有重疊區間合併並依起點排序回傳。',
+    topicPath: 'intervals/merge-intervals',
+    pythonSkeleton: `def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    """排序並合併重疊區間。"""
+    # TODO: 依起點排序，逐一比對 start <= merged[-1][1]
+    return []
+`,
+    cppSkeleton: `#include <algorithm>
+#include <vector>
+
+std::vector<std::vector<int>> merge_intervals(std::vector<std::vector<int>> intervals) {
+    // TODO: 排序並合併重疊區間
+    return {};
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1',
+        callExpr: 'merge_intervals([[1, 3], [8, 10], [2, 6], [15, 18]])',
+        expectedJson: '[[1, 6], [8, 10], [15, 18]]',
+        displayInput: '[[1,3], [8,10], [2,6], [15,18]]',
+        displayExpected: '[[1,6], [8,10], [15,18]]'
+      },
+      {
+        name: 'Hidden #1（完全包覆與邊界相接）',
+        callExpr: 'merge_intervals([[1, 10], [2, 5], [10, 12]])',
+        expectedJson: '[[1, 12]]',
+        hidden: true
+      }
+    ]
+  },
+
+  'linked-list-cycle': {
+    id: 'linked-list-cycle',
+    title: '手寫 Floyd 快慢指標判環',
+    summary: '實作 has_cycle(head)，使用 O(1) 空間的快慢指標判斷鏈結串列是否有環。',
+    topicPath: 'linked-list/cycle',
+    pythonSkeleton: `class ListNode:
+    def __init__(self, val: int = 0, next=None):
+        self.val = val
+        self.next = next
+
+def has_cycle(head: ListNode | None) -> bool:
+    """使用 slow / fast 快慢指標判斷是否有環。"""
+    # TODO: while fast and fast.next: ...
+    return False
+`,
+    cppSkeleton: `struct ListNode {
+    int val;
+    ListNode* next;
+};
+
+bool has_cycle(ListNode* head) {
+    // TODO: slow / fast 快慢指標判環
+    return false;
+}
+`,
+    cases: [
+      {
+        name: 'Sample #1（有環）',
+        callExpr: '(lambda a, b, c: (setattr(a, "next", b), setattr(b, "next", c), setattr(c, "next", b), has_cycle(a))[3])(ListNode(1), ListNode(2), ListNode(3))',
+        expectedJson: 'true',
+        displayInput: '1 -> 2 -> 3 -> (回指 2)',
+        displayExpected: 'True'
+      },
+      {
+        name: 'Sample #2（無環）',
+        callExpr: 'has_cycle(ListNode(1, ListNode(2, ListNode(3))))',
+        expectedJson: 'false',
+        displayInput: '1 -> 2 -> 3 -> None',
+        displayExpected: 'False'
+      },
+      {
+        name: 'Hidden #1（空串列與單節點自環）',
+        callExpr: '[has_cycle(None), (lambda x: (setattr(x, "next", x), has_cycle(x))[1])(ListNode(9))]',
+        expectedJson: '[false, true]',
+        hidden: true
+      }
+    ]
   }
 }
