@@ -35,8 +35,10 @@ export default defineConfig({
         ]
       },
       {
-        text: '陣列、指標與堆疊',
+        text: '陣列、雜湊、指標與堆疊',
         items: [
+          { text: 'Hash Map 雜湊與 Two Sum', link: '/topics/arrays/hash-map' },
+          { text: 'Prefix & Suffix 前後綴乘積', link: '/topics/arrays/prefix-product' },
           { text: 'Quick Sort 快速排序', link: '/topics/sorting/quick-sort' },
           { text: 'Two Pointers 相向雙指標', link: '/topics/arrays/two-pointers' },
           { text: 'Sliding Window 滑動視窗', link: '/topics/arrays/sliding-window' },
@@ -48,7 +50,8 @@ export default defineConfig({
         text: '鏈結串列（Linked List）',
         items: [
           { text: 'Reverse Linked List 原地反轉', link: '/topics/linked-list/reverse' },
-          { text: 'Floyd 快慢指標判環', link: '/topics/linked-list/cycle' }
+          { text: 'Floyd 快慢指標判環', link: '/topics/linked-list/cycle' },
+          { text: 'LRU Cache（DLL + HashMap）', link: '/topics/linked-list/lru-cache' }
         ]
       },
       {
@@ -77,11 +80,13 @@ export default defineConfig({
         ]
       },
       {
-        text: '動態規劃與區間',
+        text: 'DP、貪心、區間與位元',
         items: [
           { text: '1-D DP — Coin Change', link: '/topics/dp/coin-change' },
           { text: '2-D DP — LCS 最長共同子序列', link: '/topics/dp/lcs' },
-          { text: 'Merge Intervals 區間合併', link: '/topics/intervals/merge-intervals' }
+          { text: 'Merge Intervals 區間合併', link: '/topics/intervals/merge-intervals' },
+          { text: 'Greedy — Kadane 最大子陣列', link: '/topics/greedy/kadane' },
+          { text: 'Bit Manipulation — XOR 消去', link: '/topics/math-bit/bit-xor' }
         ]
       }
     ],

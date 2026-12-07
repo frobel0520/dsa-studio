@@ -7,8 +7,8 @@ Phase 1 以 **NeetCode 150 的 18 大分類** 為藍圖，拆解成核心演算�
 | 分類 | 編號 | 核心演算法／資料結構 | NeetCode 150 代表題 | 動畫舞台 | 狀態 |
 |---|---:|---|---|---|---|
 | 暖身排序 | 0 | [Quick Sort 快速排序](/topics/sorting/quick-sort) | （分治與 Partition 基礎） | 陣列／指標 | ✅ 已完成 |
-| 1. Arrays & Hashing | 1 | Hash Map 與頻率計數 | Two Sum、Group Anagrams | 陣列／指標 | ⏳ 待開發 |
-| 1. Arrays & Hashing | 2 | Prefix Sum & Product | Product of Array Except Self | 陣列／指標 | ⏳ 待開發 |
+| 1. Arrays & Hashing | 1 | [Hash Map 與頻率計數](/topics/arrays/hash-map) | Two Sum、Group Anagrams | 陣列／指標 | ✅ 已完成 |
+| 1. Arrays & Hashing | 2 | [Prefix Sum & Product](/topics/arrays/prefix-product) | Product of Array Except Self | 陣列／指標 | ✅ 已完成 |
 | 1. Arrays & Hashing | 3 | Bucket Sort / Quickselect | Top K Frequent Elements | 陣列／指標 | ⏳ 待開發 |
 | 2. Two Pointers | 4 | [相向雙指標](/topics/arrays/two-pointers) | 3Sum、Container With Most Water、Trapping Rain Water | 陣列／指標 | ✅ 已完成 |
 | 3. Sliding Window | 5 | [可變長滑動視窗](/topics/arrays/sliding-window) | Longest Substring Without Repeating、Min Window Substring | 陣列／指標 | ✅ 已完成 |
@@ -19,7 +19,7 @@ Phase 1 以 **NeetCode 150 的 18 大分類** 為藍圖，拆解成核心演算�
 | 5. Binary Search | 10 | 旋轉陣列與答案空間二分 | Search in Rotated Sorted Array、Koko Eating Bananas | 陣列／指標 | ⏳ 待開發 |
 | 6. Linked List | 11 | [原地反轉與 Dummy Head 合併](/topics/linked-list/reverse) | Reverse Linked List、Merge Two Sorted Lists | 鏈結串列 | ✅ 已完成 |
 | 6. Linked List | 12 | [快慢指標（Floyd 判環）](/topics/linked-list/cycle) | Linked List Cycle、Reorder List | 鏈結串列 | ✅ 已完成 |
-| 6. Linked List | 13 | Doubly Linked List + HashMap | LRU Cache | 鏈結串列 | ⏳ 待開發 |
+| 6. Linked List | 13 | [Doubly Linked List + HashMap](/topics/linked-list/lru-cache) | LRU Cache | 鏈結串列 | ✅ 已完成 |
 | 7. Trees | 14 | [Binary Tree DFS（前／中／後序）](/topics/trees/binary-tree-dfs) | Invert Tree、Max Depth、Diameter、LCA | 圖論／樹 | ✅ 已完成 |
 | 7. Trees | 15 | Binary Tree BFS（層序走訪） | Level Order Traversal、Right Side View | 圖論／樹 | ⏳ 待開發 |
 | 7. Trees | 16 | BST 驗證與第 k 小元素 | Validate BST、Kth Smallest in BST | 圖論／樹 | ⏳ 待開發 |
@@ -38,5 +38,5 @@ Phase 1 以 **NeetCode 150 的 18 大分類** 為藍圖，拆解成核心演算�
 | 13. 1-D DP | 29 | [線性狀態轉移](/topics/dp/coin-change) | House Robber、Coin Change、LIS | DP 表格 | ✅ 已完成 |
 | 14. 2-D DP | 30 | [網格與雙字串 DP 表格](/topics/dp/lcs) | Unique Paths、LCS、Edit Distance、Target Sum | DP 表格 | ✅ 已完成 |
 | 15. Greedy & Intervals | 31 | [區間排序、合併與重疊掃描](/topics/intervals/merge-intervals) | Merge Intervals、Non-overlapping Intervals | 陣列／指標 | ✅ 已完成 |
-| 15. Greedy & Intervals | 32 | Greedy 局部最優與 Kadane | Maximum Subarray、Jump Game I & II | 陣列／指標 | ⏳ 待開發 |
-| 16. Math / Bit | 33 | 矩陣旋轉／螺旋與位元運算 | Rotate Image、Spiral Matrix、Single Number、Counting Bits | DP 表格與位元 | ⏳ 待開發 |
+| 15. Greedy & Intervals | 32 | [Greedy 局部最優與 Kadane](/topics/greedy/kadane) | Maximum Subarray、Jump Game I & II | 陣列／指標 | ✅ 已完成 |
+| 16. Math / Bit | 33 | [矩陣旋轉／螺旋與位元運算](/topics/math-bit/bit-xor) | Rotate Image、Spiral Matrix、Single Number、Counting Bits | DP 表格與位元 | ✅ 已完成 |
