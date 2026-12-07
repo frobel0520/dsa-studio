@@ -87,8 +87,15 @@ function setSpeed(nextSpeed: number): void {
 }
 
 function onKeyDown(event: KeyboardEvent): void {
-  const tag = (event.target as HTMLElement | null)?.tagName
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+  const target = event.target as HTMLElement | null
+  const tag = target?.tagName
+  if (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    target?.isContentEditable ||
+    Boolean(target?.closest('.cm-editor'))
+  ) {
     return
   }
   if (event.key === 'ArrowLeft') {

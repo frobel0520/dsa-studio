@@ -5,6 +5,7 @@ export interface PracticeProblemSpec {
   title: string
   summary: string
   topicPath: string
+  hasLocalPractice?: boolean
   pythonSkeleton: string
   cppSkeleton: string
   cases: PythonCaseSpec[]
@@ -16,6 +17,7 @@ export const PRACTICE_PROBLEMS: Record<string, PracticeProblemSpec> = {
     title: '手寫 Quick Sort',
     summary: '實作 quick_sort(nums)，回傳由小到大排序的新串列（不修改原輸入）。',
     topicPath: 'sorting/quick-sort',
+    hasLocalPractice: true,
     pythonSkeleton: `def quick_sort(nums: list[int]) -> list[int]:
     """回傳由小到大排序後的新串列（不修改原串列）。"""
     result = list(nums)
@@ -279,7 +281,7 @@ ListNode* reverse_list(ListNode* head) {
     cases: [
       {
         name: 'Sample #1',
-        callExpr: `(lambda vals: (lambda h: (lambda r: (out := []) or [out.append(n.val) for n in iter(lambda: None, 0) if False] or (lambda cur: (res := []) or [res.append(cur.val) or (cur := cur.next) for _ in range(100) if cur is not None] and res)(r))(reverse_list(h)))((lambda arr: (dummy := ListNode(0), tail := dummy) and [setattr(tail, 'next', ListNode(v)) or (tail := tail.next) for v in arr] and dummy.next)(vals)))([1, 2, 3, 4])`,
+        callExpr: `(lambda h: (res := [], cur := reverse_list(h)) and [(res.append(cur.val), cur := cur.next) for _ in range(10) if cur is not None] and res)(ListNode(1, ListNode(2, ListNode(3, ListNode(4)))))`,
         expectedJson: '[4, 3, 2, 1]',
         displayInput: '1 -> 2 -> 3 -> 4',
         displayExpected: '4 -> 3 -> 2 -> 1'
@@ -298,6 +300,7 @@ ListNode* reverse_list(ListNode* head) {
     title: '手寫建圖 + Graph DFS',
     summary: '實作 dfs_traversal(num_nodes, edges, start, directed=False)，鄰居由小到大走訪並回傳順序。',
     topicPath: 'graph/dfs',
+    hasLocalPractice: true,
     pythonSkeleton: `def dfs_traversal(
     num_nodes: int,
     edges: list[tuple[int, int]],

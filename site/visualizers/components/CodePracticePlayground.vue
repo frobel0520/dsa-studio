@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import { cpp } from '@codemirror/lang-cpp'
-import { python } from '@codemirror/lang-python'
-import { oneDark } from '@codemirror/theme-one-dark'
-import { EditorState } from '@codemirror/state'
-import { EditorView, basicSetup } from 'codemirror'
+import type { EditorView } from 'codemirror'
 import { useData } from 'vitepress'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { PRACTICE_PROBLEMS } from '../playground/problems'
@@ -23,6 +19,7 @@ const cppCode = ref(problem.value?.cppSkeleton ?? '')
 
 const editorHost = ref<HTMLElement | null>(null)
 let editorView: EditorView | null = null
+const isLoadingEditor = ref(false)
 
 const isRunning = ref(false)
 const statusText = ref('尚未執行')
@@ -43,58 +40,72 @@ function destroyEditor(): void {
   }
 }
 
-function mountEditor(): void {
+async function mountEditor(): Promise<void> {
   if (!editorHost.value || typeof window === 'undefined') return
-  destroyEditor()
+  isLoadingEditor.value = true
+  try {
+    const [cm, stateMod, pyMod, cppMod, darkMod] = await Promise.all([
+      import('codemirror'),
+      import('@codemirror/state'),
+      import('@codemirror/lang-python'),
+      import('@codemirror/lang-cpp'),
+      import('@codemirror/theme-one-dark')
+    ])
 
-  const doc = activeLang.value === 'python' ? pythonCode.value : cppCode.value
-  const langExt = activeLang.value === 'python' ? python() : cpp()
-  const extensions = [
-    basicSetup,
-    langExt,
-    EditorView.updateListener.of((update) => {
-      if (update.docChanged) {
-        const text = update.state.doc.toString()
-        if (activeLang.value === 'python') {
-          pythonCode.value = text
-        } else {
-          cppCode.value = text
+    if (!isOpen.value || !editorHost.value) return
+    destroyEditor()
+
+    const doc = activeLang.value === 'python' ? pythonCode.value : cppCode.value
+    const langExt = activeLang.value === 'python' ? pyMod.python() : cppMod.cpp()
+    const extensions = [
+      cm.basicSetup,
+      langExt,
+      cm.EditorView.updateListener.of((update) => {
+        if (update.docChanged) {
+          const text = update.state.doc.toString()
+          if (activeLang.value === 'python') {
+            pythonCode.value = text
+          } else {
+            cppCode.value = text
+          }
         }
-      }
+      })
+    ]
+
+    if (isDark.value) {
+      extensions.push(darkMod.oneDark)
+    }
+
+    editorView = new cm.EditorView({
+      state: stateMod.EditorState.create({ doc, extensions }),
+      parent: editorHost.value
     })
-  ]
-
-  if (isDark.value) {
-    extensions.push(oneDark)
+  } finally {
+    isLoadingEditor.value = false
   }
-
-  editorView = new EditorView({
-    state: EditorState.create({ doc, extensions }),
-    parent: editorHost.value
-  })
 }
 
 async function toggleOpen(): Promise<void> {
   isOpen.value = !isOpen.value
   if (isOpen.value) {
     await nextTick()
-    mountEditor()
+    await mountEditor()
   } else {
     destroyEditor()
   }
 }
 
-function switchLang(lang: 'python' | 'cpp'): void {
+async function switchLang(lang: 'python' | 'cpp'): Promise<void> {
   if (activeLang.value === lang) return
   activeLang.value = lang
   results.value = []
   statusText.value = '尚未執行'
   if (isOpen.value) {
-    mountEditor()
+    await mountEditor()
   }
 }
 
-function resetSkeleton(): void {
+async function resetSkeleton(): Promise<void> {
   if (!problem.value) return
   if (activeLang.value === 'python') {
     pythonCode.value = problem.value.pythonSkeleton
@@ -104,7 +115,7 @@ function resetSkeleton(): void {
   results.value = []
   statusText.value = '已重置為空白骨架'
   if (isOpen.value) {
-    mountEditor()
+    await mountEditor()
   }
 }
 
@@ -115,7 +126,7 @@ async function runTests(includeHidden: boolean): Promise<void> {
     : problem.value.cases.filter((c) => !c.hidden)
 
   isRunning.value = true
-  statusText.value = '載入 Python 執行環境並測試中…'
+  statusText.value = '載入隔離 Python 環境並測試中…'
   results.value = []
 
   try {
@@ -152,7 +163,7 @@ async function copyCppCommand(): Promise<void> {
 
 watch(isDark, () => {
   if (isOpen.value) {
-    mountEditor()
+    void mountEditor()
   }
 })
 
@@ -217,7 +228,7 @@ onBeforeUnmount(() => {
                 ✓ 提交（含隱藏測資）
               </button>
             </template>
-            <template v-else>
+            <template v-else-if="problem.hasLocalPractice">
               <button type="button" class="dsa-btn dsa-btn-primary" @click="copyCppCommand">
                 {{ copiedCmd ? '✓ 已複製本機驗證指令' : '📋 複製本機 C++20 驗證指令' }}
               </button>
@@ -226,7 +237,12 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="dsa-vscode-workspace">
-          <div ref="editorHost" class="dsa-cm-host" />
+          <div class="dsa-cm-host">
+            <div v-if="isLoadingEditor" class="dsa-empty-hint" style="padding: 1rem">
+              載入編輯器中…
+            </div>
+            <div ref="editorHost" />
+          </div>
 
           <div class="dsa-judge-panel">
             <div class="dsa-judge-header">
@@ -236,11 +252,16 @@ onBeforeUnmount(() => {
 
             <template v-if="activeLang === 'cpp'">
               <div class="dsa-case-card">
-                <div><strong>C++20 驗證說明</strong></div>
-                <div>純靜態 GitHub Pages 不內嵌大型 C++ 編譯器；可在此撰寫草稿，並於本機執行：</div>
-                <div style="margin-top: 6px; font-weight: 700">
-                  npm run test:cpp:practice -- {{ problem.topicPath }}
-                </div>
+                <div><strong>C++20 練習說明</strong></div>
+                <template v-if="problem.hasLocalPractice">
+                  <div>本題附帶本機 C++20 單元測試，可於本機執行：</div>
+                  <div style="margin-top: 6px; font-weight: 700">
+                    npm run test:cpp:practice -- {{ problem.topicPath }}
+                  </div>
+                </template>
+                <template v-else>
+                  <div>純靜態網站不內嵌大型 C++ 編譯器；此處為 C++20 網頁草稿模式，線上即時判題請切回 <code>solution.py</code>。</div>
+                </template>
               </div>
             </template>
 
@@ -252,7 +273,7 @@ onBeforeUnmount(() => {
 
             <div class="dsa-case-card">
               <div><strong>🔒 隱藏測資（{{ hiddenCount }} 組）</strong></div>
-              <div>涵蓋空輸入、邊界與極端資料，點「提交」自動驗證。</div>
+              <div>涵蓋空輸入、邊界與極端資料，點「提交」自動驗證（單次上限 5 秒）。</div>
             </div>
 
             <div

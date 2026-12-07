@@ -16,5 +16,8 @@
     "site/.vitepress/**/*.mts",
     "site/visualizers/**/*.ts",
     "site/visualizers/**/*.vue"
+  ],
+  "exclude": [
+    "site/visualizers/playground/__tests__/**"
   ]
 }

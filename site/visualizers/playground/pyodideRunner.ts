@@ -17,77 +17,62 @@ export interface CaseRunResult {
   durationMs: number
 }
 
-interface PyodideInstance {
-  runPythonAsync(code: string): Promise<unknown>
-}
-
-declare global {
-  interface Window {
-    loadPyodide?: (options: { indexURL: string }) => Promise<PyodideInstance>
-  }
-}
-
 const PYODIDE_INDEX_URL = 'https://cdn.jsdelivr.net/pyodide/v0.27.4/full/'
-let pyodidePromise: Promise<PyodideInstance> | null = null
+const PYODIDE_SCRIPT_SHA384_B64 =
+  'tSKqtqt5i9t+BKiXGOGifQBi2UQGv0DKKTl7grFv4cS4c8bc/Zc+PI+1O2Bj+xtC'
+const EXECUTION_TIMEOUT_MS = 5000
 
-function loadScriptOnce(src: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (window.loadPyodide) {
-      resolve()
-      return
-    }
-    const existing = document.querySelector<HTMLScriptElement>(
-      `script[data-pyodide-loader="true"]`
-    )
-    if (existing) {
-      existing.addEventListener('load', () => resolve(), { once: true })
-      existing.addEventListener('error', () => reject(new Error('無法載入 Pyodide 腳本')), {
-        once: true
-      })
-      return
-    }
-    const script = document.createElement('script')
-    script.src = src
-    script.async = true
-    script.dataset.pyodideLoader = 'true'
-    script.onload = () => resolve()
-    script.onerror = () => reject(new Error('無法從 jsDelivr 載入 Pyodide 執行環境'))
-    document.head.appendChild(script)
-  })
-}
+const WORKER_SOURCE = `
+const INDEX_URL = ${JSON.stringify(PYODIDE_INDEX_URL)};
+const EXPECTED_SHA384 = ${JSON.stringify(PYODIDE_SCRIPT_SHA384_B64)};
+let pyodideReady = null;
 
-export async function ensurePyodide(): Promise<PyodideInstance> {
-  if (!pyodidePromise) {
-    pyodidePromise = (async () => {
-      await loadScriptOnce(`${PYODIDE_INDEX_URL}pyodide.js`)
-      if (!window.loadPyodide) {
-        throw new Error('Pyodide 載入完成但找不到 loadPyodide 入口')
-      }
-      return window.loadPyodide({ indexURL: PYODIDE_INDEX_URL })
-    })()
+async function sha384Base64(buffer) {
+  const digest = await crypto.subtle.digest('SHA-384', buffer);
+  const bytes = new Uint8Array(digest);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    bin += String.fromCharCode(bytes[i]);
   }
-  return pyodidePromise
+  return btoa(bin);
 }
 
-export async function runPythonCases(
-  userCode: string,
-  cases: PythonCaseSpec[]
-): Promise<CaseRunResult[]> {
-  const pyodide = await ensurePyodide()
-  const payload = JSON.stringify({
-    userCode,
-    cases: cases.map((c) => ({
-      name: c.name,
-      callExpr: c.callExpr,
-      expectedJson: c.expectedJson,
-      hidden: Boolean(c.hidden)
-    }))
-  })
+async function ensurePyodide() {
+  if (!pyodideReady) {
+    pyodideReady = (async () => {
+      const resp = await fetch(INDEX_URL + 'pyodide.js', { mode: 'cors' });
+      if (!resp.ok) {
+        throw new Error('無法載入 Pyodide 執行環境（HTTP ' + resp.status + '）');
+      }
+      const buf = await resp.arrayBuffer();
+      const actualHash = await sha384Base64(buf);
+      if (actualHash !== EXPECTED_SHA384) {
+        throw new Error('Pyodide 腳本完整性驗證失敗（SHA-384 不符）');
+      }
+      const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'text/javascript' }));
+      try {
+        importScripts(blobUrl);
+      } finally {
+        URL.revokeObjectURL(blobUrl);
+      }
+      if (typeof self.loadPyodide !== 'function') {
+        throw new Error('Pyodide 載入完成但找不到 loadPyodide 入口');
+      }
+      return self.loadPyodide({ indexURL: INDEX_URL });
+    })();
+  }
+  return pyodideReady;
+}
 
-  const runnerScript = `
+self.onmessage = async (event) => {
+  const { id, payload } = event.data;
+  try {
+    const pyodide = await ensurePyodide();
+    self.postMessage({ id, type: 'ready' });
+    const runnerScript = \`
 import json, time, traceback
 
-payload = json.loads(${JSON.stringify(payload)})
+payload = json.loads(\${JSON.stringify(JSON.stringify(payload))})
 ns = {}
 results = []
 
@@ -134,8 +119,112 @@ else:
             })
 
 json.dumps(results)
+\`;
+    const raw = await pyodide.runPythonAsync(runnerScript);
+    self.postMessage({ id, type: 'result', results: JSON.parse(String(raw)) });
+  } catch (err) {
+    self.postMessage({
+      id,
+      type: 'error',
+      error: err instanceof Error ? err.message : String(err)
+    });
+  }
+};
 `
 
-  const raw = await pyodide.runPythonAsync(runnerScript)
-  return JSON.parse(String(raw)) as CaseRunResult[]
+let workerInstance: Worker | null = null
+let workerUrl: string | null = null
+let nextRequestId = 1
+
+function getWorker(): Worker {
+  if (!workerInstance) {
+    workerUrl = URL.createObjectURL(
+      new Blob([WORKER_SOURCE], { type: 'text/javascript' })
+    )
+    workerInstance = new Worker(workerUrl)
+  }
+  return workerInstance
+}
+
+function resetWorker(): void {
+  if (workerInstance) {
+    workerInstance.terminate()
+    workerInstance = null
+  }
+  if (workerUrl) {
+    URL.revokeObjectURL(workerUrl)
+    workerUrl = null
+  }
+}
+
+export async function runPythonCases(
+  userCode: string,
+  cases: PythonCaseSpec[]
+): Promise<CaseRunResult[]> {
+  const worker = getWorker()
+  const requestId = nextRequestId++
+
+  const payload = {
+    userCode,
+    cases: cases.map((c) => ({
+      name: c.name,
+      callExpr: c.callExpr,
+      expectedJson: c.expectedJson,
+      hidden: Boolean(c.hidden)
+    }))
+  }
+
+  return new Promise((resolve, reject) => {
+    let execTimer: ReturnType<typeof setTimeout> | null = null
+
+    const cleanup = () => {
+      if (execTimer !== null) {
+        clearTimeout(execTimer)
+        execTimer = null
+      }
+      worker.removeEventListener('message', onMessage)
+      worker.removeEventListener('error', onError)
+    }
+
+    const onMessage = (event: MessageEvent) => {
+      const msg = event.data as {
+        id: number
+        type: 'ready' | 'result' | 'error'
+        results?: CaseRunResult[]
+        error?: string
+      }
+      if (msg.id !== requestId) return
+
+      if (msg.type === 'ready') {
+        // Pyodide 載入完成後才開始計算 5 秒程式執行逾時
+        execTimer = setTimeout(() => {
+          cleanup()
+          resetWorker()
+          reject(
+            new Error(
+              `執行逾時（超過 ${EXECUTION_TIMEOUT_MS / 1000} 秒），請檢查程式碼是否有無窮迴圈。`
+            )
+          )
+        }, EXECUTION_TIMEOUT_MS)
+        return
+      }
+
+      cleanup()
+      if (msg.type === 'result' && msg.results) {
+        resolve(msg.results)
+      } else {
+        reject(new Error(msg.error ?? '未知的執行錯誤'))
+      }
+    }
+
+    const onError = (event: ErrorEvent) => {
+      cleanup()
+      resetWorker()
+      reject(new Error(event.message || 'Python Worker 發生錯誤'))
+    }
+
+    worker.addEventListener('message', onMessage)
+    worker.addEventListener('error', onError)
+    worker.postMessage({ id: requestId, payload })
+  })
 }
